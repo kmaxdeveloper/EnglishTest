@@ -94,4 +94,20 @@ class SharedPref(var context: Context) {
     }
 
     fun getChooseTestType() = preferences.getBoolean("CHOOSE_TEST_TYPE",true)
+
+    fun setSnowAnimationStatus(animStatus : Boolean){
+        editor = preferences.edit()
+        editor.putBoolean("ANIMATION_STATUS",animStatus)
+        editor.apply()
+    }
+
+    fun getAnimationStatus() = preferences.getBoolean("ANIMATION_STATUS",false)
+
+    fun setLastVariant(lastVariant : Int){
+        editor = preferences.edit()
+        editor.putInt("LAST_VARIANT",lastVariant)
+        editor.apply()
+    }
+
+    fun getLastVariant() = preferences.getInt("LAST_VARIANT",0)
 }

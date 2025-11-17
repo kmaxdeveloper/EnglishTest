@@ -7,14 +7,13 @@ import com.google.firebase.storage.StorageReference
 import com.google.firebase.storage.storage
 
 object ImageLoader {
-    fun loadImage(path: String, onImageLoaded: (Bitmap?) -> Unit) {
+    fun loadImage(path: String,imageName : String, onImageLoaded: (Bitmap?) -> Unit) {
         val storage = Firebase.storage.getReference("EnglishTest")
         val imageRef: StorageReference =
-            storage.child(path).child("image.png")
+            storage.child(path).child("$imageName.png")
 
         imageRef.getBytes(1024 * 1024)
             .addOnSuccessListener { image ->
-
                 onImageLoaded(BitmapFactory.decodeByteArray(
                     image,
                     0,

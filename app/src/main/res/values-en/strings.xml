@@ -5,7 +5,7 @@
 
     <!-- Ads-->
     <string name="interstitialAdsUnitId">ca-app-pub-4664801446868642/7837932967</string>
-    <string name="bannerAdsUnitId">ca-app-pub-4664801446868642/2560010967</string>
+    <string name="bannerAdsUnitId">ca-app-pub-4664801446868642/4741172895</string>
     <string name="bannerAdsUnitIdYandex">ee</string>
     <string name="interstitialAdsUnitIdYandex">R-M-15560731-1</string>
     <!-- Ads-->
@@ -35,6 +35,7 @@
     <string name="bookTitle">Book Title : </string>
     <string name="contentWarningInfo">Bu Kontent Sizning Dastur Versiyangizda ishlamaydi . Dasturnni yangilang !</string>
     <string name="books">Edu Books</string>
+    <string name="readingBooks">Reading Books</string>
     <string name="person_name">Person Name</string>
     <string name="personBirth"> Birth Data : </string>
     <string name="personDeath"> Death Date : </string>
@@ -51,4 +52,5 @@
     <string name="watchAd">Watch ADS</string>
     <string name="attempsIsOver">No attempts remaining!</string>
     <string name="exit">Exit</string>
+    <string name="snowAnimation">Snow Animation : </string>
 </resources>

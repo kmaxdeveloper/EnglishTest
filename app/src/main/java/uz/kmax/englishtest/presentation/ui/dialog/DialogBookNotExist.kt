@@ -8,6 +8,7 @@ import android.graphics.drawable.ColorDrawable
 import android.view.LayoutInflater
 import android.view.View
 import uz.kmax.englishtest.databinding.DialogBookExistBinding
+import androidx.core.graphics.drawable.toDrawable
 
 class DialogBookNotExist {
     private var downloadNow : ((type : Int)-> Unit)? = null
@@ -21,7 +22,7 @@ class DialogBookNotExist {
         dialog = Dialog(context, R.style.Theme_Black_NoTitleBar_Fullscreen)
         binding = DialogBookExistBinding.inflate(LayoutInflater.from(context))
         dialog.setContentView(binding.root)
-        dialog.window!!.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        dialog.window!!.setBackgroundDrawable(Color.TRANSPARENT.toDrawable())
         dialog.setCancelable(false)
         binding.bookSizeText.text = "Kitob hajmi : $bookSize"
 

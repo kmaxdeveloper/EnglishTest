@@ -12,8 +12,11 @@ import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
 import uz.kmax.base.fragment.BaseFragmentWC
 import uz.kmax.englishtest.R
+import uz.kmax.englishtest.data.ads.AdmobNativeAdsManager
 import uz.kmax.englishtest.data.tools.firebase.FirebaseManager
 import uz.kmax.englishtest.data.ads.AdsManager
+import uz.kmax.englishtest.data.manager.TimeManager.longToTime
+import uz.kmax.englishtest.data.manager.VariantFixed
 import uz.kmax.englishtest.data.tools.manager.TestManager
 import uz.kmax.englishtest.data.tools.tools.SharedPref
 import uz.kmax.englishtest.data.tools.tools.onFragmentBackPressed
@@ -38,26 +41,25 @@ class TimerTestFragment(private var testLocation: String, private var testCount:
     private var countTest = 0
     private var dialogEnd = DialogEndTest()
     private var dialogBack = DialogBack()
-    private var language = "uz"
     private var timer: CountDownTimer? = null
     private var timeLeftInMillis: Long = 10 * 60 * 1000  // 10 daqiqa
-    private var isTimerRunning = false
 
     @Inject
     lateinit var adsManager: AdsManager
 
     @Inject
     lateinit var sharedPref: SharedPref
+    private var nativeAdsManager = AdmobNativeAdsManager()
 
     override fun onViewCreated() {
         firebaseManager = FirebaseManager()
-        language = sharedPref.getLanguage().toString()
         /** Reklama yuklash init qilish*/
         adsManager.init()
-        adsManager.loadBanners(binding.bannerAds)
         adsManager.initRewardedAds()
+        nativeAdsManager.init(binding.nativeAdCard,binding.nativeAdView)
+        nativeAdsManager.loadNativeAd(requireContext())
         /** Kod oxiri*/
-        startTest(testLocation, testCount)
+        onStartTest(testLocation, testCount)
 
         onFragmentBackPressed {
             timer?.cancel()
@@ -65,13 +67,17 @@ class TimerTestFragment(private var testLocation: String, private var testCount:
         }
     }
 
-    private fun startTest(testLocation: String, testCount: Int) {
-        val randomTest = random(testCount)
+    private fun onStartTest(testLocation: String,testCount: Int){
+        startTest(testLocation, VariantFixed.fixTestVariant(testCount,sharedPref.getLastVariant()))
+    }
+
+    private fun startTest(testLocation: String,randomVariant : Int) {
         firebaseManager.observeList(
-            "Test/$language/$testLocation/V$randomTest",
+            "Test/uz/$testLocation/V$randomVariant",
             BaseTestData::class.java
         ) {
             if (it != null) {
+                sharedPref.setLastVariant(randomVariant)
                 val listTest = ArrayList<BaseTestData>()
                 listTest.addAll(it)
                 listTest.shuffle()
@@ -216,30 +222,25 @@ class TimerTestFragment(private var testLocation: String, private var testCount:
         }
     }
 
-    private fun random(testCount: Int): Int {
-        val random = Random.nextInt(0, testCount)
-        if (random == 0) {
-            return 1
-        } else if (random == testCount + 1) {
-            return random - 1
-        }
-        return random
-    }
-
     private fun ads() {
         if (testManager.currentQuestionPosition >= 5) {
-            adsManager.showAds(requireActivity()) {
+            val activity = activity ?: return
+
+            adsManager.showAds(activity) {
                 timer?.cancel()
+                if (!isAdded) return@showAds
                 startMainFragment(MenuFragment())
             }
 
             adsManager.setOnAdClickListener {
+                if (!isAdded) return@setOnAdClickListener
                 Toast.makeText(requireContext(), "Thank you bro !", Toast.LENGTH_SHORT).show()
                 timer?.cancel()
                 startMainFragment(MenuFragment())
             }
 
             adsManager.setOnAdDismissListener {
+                if (!isAdded) return@setOnAdDismissListener
                 timer?.cancel()
                 startMainFragment(MenuFragment())
             }
@@ -270,34 +271,8 @@ class TimerTestFragment(private var testLocation: String, private var testCount:
         }.start()
     }
 
-    fun pauseTimer() {
-        timer?.cancel()
-        isTimerRunning = false
-    }
-
-    fun resumeTimer() {
-        timeCounter()
-    }
-
-    private fun longToTime(value: Long): String {
-        var minute = (value / 1000) / 60
-        var second = (value / 1000) % 60
-        var minuteText = if (minute in 0..9) {
-            "0$minute"
-        } else {
-            minute
-        }
-
-        var secondText = if (second in 0..9) {
-            "0$second"
-        } else {
-            second
-        }
-        return "$minuteText:$secondText"
-    }
-
     private fun dialogEnd() {
-        pauseTimer()
+        timer?.cancel()
         dialogEnd.show(
             requireContext(),
             testManager.correctAnswerCount,

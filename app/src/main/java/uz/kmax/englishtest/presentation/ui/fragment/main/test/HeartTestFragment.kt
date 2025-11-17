@@ -2,6 +2,7 @@ package uz.kmax.englishtest.presentation.ui.fragment.main.test
 
 import android.graphics.Color
 import android.os.CountDownTimer
+import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.appcompat.widget.AppCompatTextView
@@ -12,8 +13,11 @@ import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
 import uz.kmax.base.fragment.BaseFragmentWC
 import uz.kmax.englishtest.R
+import uz.kmax.englishtest.data.ads.AdmobNativeAdsManager
 import uz.kmax.englishtest.data.tools.firebase.FirebaseManager
 import uz.kmax.englishtest.data.ads.AdsManager
+import uz.kmax.englishtest.data.manager.TimeManager.longToTime
+import uz.kmax.englishtest.data.manager.VariantFixed
 import uz.kmax.englishtest.data.tools.manager.TestManager
 import uz.kmax.englishtest.data.tools.tools.SharedPref
 import uz.kmax.englishtest.data.tools.tools.onFragmentBackPressed
@@ -41,7 +45,6 @@ class HeartTestFragment(private var testLocation: String, private var testCount:
     private var dialogBack = DialogBack()
     private var dialogOverHeart = DialogOverHeart()
     private var timer: CountDownTimer? = null
-    private var language = "uz"
     private var heart = 3
     private var timeLeftInMillis: Long = 10 * 60 * 1000  // 10 daqiqa
     private var isTimerRunning = false
@@ -51,14 +54,15 @@ class HeartTestFragment(private var testLocation: String, private var testCount:
 
     @Inject
     lateinit var sharedPref: SharedPref
+    private var nativeAdsManager = AdmobNativeAdsManager()
 
     override fun onViewCreated() {
         firebaseManager = FirebaseManager()
-        language = sharedPref.getLanguage().toString()
         /** Reklama yuklash init qilish*/
         adsManager.init()
-        adsManager.loadBanners(binding.bannerAds)
         adsManager.initRewardedAds()
+        nativeAdsManager.init(binding.nativeAdCard,binding.nativeAdView)
+        nativeAdsManager.loadNativeAd(requireContext())
         /** Kod oxiri*/
         startTest(testLocation, testCount)
 
@@ -69,12 +73,17 @@ class HeartTestFragment(private var testLocation: String, private var testCount:
     }
 
     private fun startTest(testLocation: String, testCount: Int) {
-        val randomTest = random(testCount)
+        testStart(VariantFixed.fixTestVariant(testCount,sharedPref.getLastVariant()),testLocation)
+    }
+
+    private fun testStart(randomTest : Int,testLocation: String){
         firebaseManager.observeList(
-            "Test/$language/$testLocation/V$randomTest",
+            "Test/uz/$testLocation/V$randomTest",
             BaseTestData::class.java
         ) {
             if (it != null) {
+                Log.d("TESTVARIANT", "variant $randomTest")
+                sharedPref.setLastVariant(randomTest)
                 val listTest = ArrayList<BaseTestData>()
                 listTest.addAll(it)
                 listTest.shuffle()
@@ -258,19 +267,10 @@ class HeartTestFragment(private var testLocation: String, private var testCount:
         }
     }
 
-    private fun random(testCount: Int): Int {
-        val random = Random.nextInt(0, testCount)
-        if (random == 0) {
-            return 1
-        } else if (random == testCount + 1) {
-            return random - 1
-        }
-        return random
-    }
-
     private fun ads() {
         if (testManager.currentQuestionPosition >= 5) {
             adsManager.showAds(requireActivity()) {
+                (!isAdded)
                 timer?.cancel()
                 startMainFragment(MenuFragment())
             }
@@ -321,23 +321,6 @@ class HeartTestFragment(private var testLocation: String, private var testCount:
 
     fun resumeTimer() {
         timer()
-    }
-
-    private fun longToTime(value: Long): String {
-        var minute = (value / 1000) / 60
-        var second = (value / 1000) % 60
-        var minuteText = if (minute in 0..9) {
-            "0$minute"
-        } else {
-            minute
-        }
-
-        var secondText = if (second in 0..9) {
-            "0$second"
-        } else {
-            second
-        }
-        return "$minuteText:$secondText"
     }
 
     private fun dialogEnd() {

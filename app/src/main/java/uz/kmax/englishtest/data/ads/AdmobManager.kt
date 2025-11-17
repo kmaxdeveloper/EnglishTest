@@ -2,6 +2,7 @@ package uz.kmax.englishtest.data.ads
 
 import android.app.Activity
 import android.content.Context
+import android.util.Log
 import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.AdListener
 import com.google.android.gms.ads.AdRequest
@@ -23,8 +24,8 @@ class AdmobManager(private var context: Context) {
     private var isRewardedAdLoading = false
     private var lastAdShowTime: Long = 0
     private val adShowInterval: Long = 30000
-    private val AD_UNIT_ID = "ca-app-pub-4664801446868642/7837932967"
-    private val AD_UNIT_ID_REWARDED = "ca-app-pub-4664801446868642/1701828358"
+    private val AD_UNIT_ID = "ca-app-pub-4664801446868642/1733125359"
+    private val AD_UNIT_ID_REWARDED = "ca-app-pub-4664801446868642/4461685883"
 
     private var onAdDismissListener: (() -> Unit)? = null
     private var onAdClickListener: (() -> Unit)? = null
@@ -166,8 +167,12 @@ class AdmobManager(private var context: Context) {
                 onResultShowAds?.invoke(true)
             }
             override fun onAdClosed() {}
-            override fun onAdFailedToLoad(adError: LoadAdError) {}
-            override fun onAdLoaded() {}
+            override fun onAdFailedToLoad(adError: LoadAdError) {
+                Log.d("Ads", "Banner is not loaded ! : Error $adError")
+            }
+            override fun onAdLoaded() {
+                Log.d("Ads","Banner is loaded !")
+            }
             override fun onAdOpened() {}
         }
     }

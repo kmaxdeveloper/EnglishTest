@@ -11,7 +11,7 @@ class FindFileFromDevice {
     fun findPdfFile(fileName: String): String {
         val directories = listOf(
             Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
-            File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "TarixTest/Kitoblar")
+            File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "EnglishTest/Kitoblar")
         )
 
         for (dir in directories) {
@@ -45,7 +45,7 @@ class FindFileFromDevice {
     // 📌 API 24-28 uchun `Downloads/TarixTest/Kitoblar` da qidirish
     private fun getPdfFilePathLegacy(fileName: String): String {
         val directories = listOf(
-            File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "TarixTest/Kitoblar")
+            File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "EnglishTest/Kitoblar")
         )
 
         for (dir in directories) {

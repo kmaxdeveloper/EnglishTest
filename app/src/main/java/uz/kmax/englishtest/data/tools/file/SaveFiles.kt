@@ -16,7 +16,7 @@ object SaveFiles {
     // 📌 API 29+ (Android 10+) uchun faylni `Downloads` ga saqlash
     @SuppressLint("NewApi")
     fun saveFileToDownloads(context: Context, fileName: String, sourceFile: File): String {
-        val relativePath = "${Environment.DIRECTORY_DOWNLOADS}/TarixTest/Kitoblar"
+        val relativePath = "${Environment.DIRECTORY_DOWNLOADS}/EnglishTest/Kitoblar"
 
         val contentValues = ContentValues().apply {
             put(MediaStore.Downloads.DISPLAY_NAME, fileName)
@@ -40,7 +40,7 @@ object SaveFiles {
     // 📌 API 28- (Android 9 va eski) uchun faylni `Downloads` ga saqlash
     fun saveFileToDownloadsLegacy(fileName: String, sourceFile: File): String {
         val downloadsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
-        val customFolder = File(downloadsDir, "TarixTest/Kitoblar")
+        val customFolder = File(downloadsDir, "EnglishTest/Kitoblar")
 
         if (!customFolder.exists()) {
             customFolder.mkdirs() // 📌 Papkani yaratish

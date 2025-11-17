@@ -31,7 +31,7 @@ class TestListAdapter() : BaseRecycleViewDU<ItemTestMenuBinding, MenuTestData>(I
             }
         }
 
-        val storage = Firebase.storage.getReference("TarixTest")
+        val storage = Firebase.storage.getReference("EnglishTest")
         val imageRef: StorageReference =
             storage.child("Test/${item.testLocation}").child("image.png")
 

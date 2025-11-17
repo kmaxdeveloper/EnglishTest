@@ -1,14 +1,21 @@
 package uz.kmax.englishtest.presentation.ui.fragment.main
 
+import android.content.pm.PackageManager
+import android.os.Build
+import android.util.Log
+import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.core.content.ContextCompat
+import androidx.core.content.ContextCompat.*
 import androidx.core.view.GravityCompat
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import com.google.android.material.navigation.NavigationView
 import com.google.android.play.core.review.ReviewException
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.google.android.play.core.review.model.ReviewErrorCode
+import com.google.firebase.messaging.FirebaseMessaging
 import dagger.hilt.android.AndroidEntryPoint
 import uz.kmax.base.fragment.BaseFragmentWC
 import uz.kmax.base.fragmentcontroller.InnerFragmentController
@@ -18,6 +25,7 @@ import uz.kmax.englishtest.databinding.FragmentMenuBinding
 import uz.kmax.englishtest.presentation.ui.fragment.other.AdminFragment
 import uz.kmax.englishtest.presentation.ui.fragment.other.PrivacyFragment
 import uz.kmax.englishtest.presentation.ui.fragment.tool.SettingsFragment
+import uz.kmax.englishtest.presentation.viewModel.SettingsViewModel
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -26,6 +34,8 @@ class MenuFragment : BaseFragmentWC<FragmentMenuBinding>(FragmentMenuBinding::in
 
     @Inject
     lateinit var shared: SharedPref
+
+    private val settingsViewModel : SettingsViewModel by activityViewModels()
 
     override fun onViewCreated() {
         val window = requireActivity().window
@@ -44,23 +54,39 @@ class MenuFragment : BaseFragmentWC<FragmentMenuBinding>(FragmentMenuBinding::in
         binding.drawerLayout.addDrawerListener(toggleBar)
         toggleBar.syncState()
 
-        binding.bottomNavigation.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.appTheme))
+        if (shared.getAnimationStatus()){
+            binding.snowAnimation.visibility = View.VISIBLE
+            binding.snowAnimation.setSnowflakeImages(R.drawable.image_snowflake3,R.drawable.image_snowflake,R.drawable.image_snowflake2)
+            binding.snowAnimation.startSnow()
+        }else{
+            binding.snowAnimation.visibility = View.GONE
+            binding.snowAnimation.stopSnow()
+        }
+
+        settingsViewModel.isSnowing.observe(viewLifecycleOwner) { state ->
+            if (state == true) {
+                binding.snowAnimation.visibility = View.VISIBLE
+                binding.snowAnimation.startSnow()
+            } else {
+                binding.snowAnimation.visibility = View.GONE
+                binding.snowAnimation.stopSnow()
+            }
+        }
+
+        binding.bottomNavigation.setBackgroundColor(getColor(requireContext(), R.color.appTheme))
         binding.bottomNavigation.itemIconTintList = null
 
         binding.bottomNavigation.setOnItemSelectedListener { item ->
             when(item.itemId) {
                 R.id.action_home -> {
-                    // Respond to navigation item 1 click
                     replaceInnerFragment(TestListFragment())
                     true
                 }
                 R.id.action_content -> {
-                    // Respond to navigation item 2 click
                     replaceInnerFragment(ContentFragment())
                     true
                 }
                 R.id.action_settings ->{
-                    // Sozlamalar fragmentiga o'tish
                     replaceInnerFragment(SettingsFragment())
                     true
                 }
@@ -70,7 +96,6 @@ class MenuFragment : BaseFragmentWC<FragmentMenuBinding>(FragmentMenuBinding::in
 
         binding.navigationMenu.setNavigationItemSelectedListener(NavigationView.OnNavigationItemSelectedListener { item ->
             when (item.itemId) {
-
                 R.id.homePage -> {
                     replaceInnerFragment(TestListFragment())
                     closeDrawer()

@@ -15,6 +15,8 @@ import uz.kmax.englishtest.data.tools.tools.SharedPref
 import uz.kmax.englishtest.databinding.FragmentContentBinding
 import uz.kmax.tarixtest.domain.models.main.MenuContentData
 import uz.kmax.englishtest.presentation.ui.fragment.main.content.BookListFragment
+import uz.kmax.englishtest.presentation.ui.fragment.main.content.ReadingBookFragment
+import uz.kmax.englishtest.presentation.ui.fragment.main.content.ReadingBookListFragment
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -34,17 +36,17 @@ class ContentFragment : BaseFragmentWC<FragmentContentBinding>(FragmentContentBi
         /** Ads init */
 
         firebaseManager = FirebaseManager()
+        getContentData()
 
         shared = SharedPref(requireContext())
         language = shared.getLanguage().toString()
-
-        getContentData()
         binding.contentRecycleView.layoutManager = LinearLayoutManager(requireContext())
         binding.contentRecycleView.adapter = adapter
 
         adapter.setOnTaskListener { contentType, contentLocation ->
             ads(contentType,contentLocation)
         }
+
     }
 
     private fun getContentData() {
@@ -76,13 +78,13 @@ class ContentFragment : BaseFragmentWC<FragmentContentBinding>(FragmentContentBi
     private fun replace(type: Int, location : String) {
         when (type) {
             1 -> {
-                //replaceFragment(DayHistoryFragment())
+                replaceFragment(ReadingBookListFragment())
             }
             2->{
                 replaceFragment(BookListFragment())
             }
             3->{
-                //replaceFragment(HistoricalPersonListFragment())
+
             }
             else->{
                 Snackbar.make(binding.contentRecycleView, getString(R.string.contentWarningInfo), Snackbar.LENGTH_SHORT)

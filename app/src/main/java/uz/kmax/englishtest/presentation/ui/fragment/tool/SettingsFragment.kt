@@ -3,13 +3,17 @@ package uz.kmax.englishtest.presentation.ui.fragment.tool
 import android.content.Intent
 import android.graphics.Color
 import android.view.View
+import androidx.fragment.app.activityViewModels
 import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
 import uz.kmax.base.fragment.BaseFragmentWC
 import uz.kmax.englishtest.R
 import uz.kmax.englishtest.data.tools.tools.SharedPref
 import uz.kmax.englishtest.databinding.FragmentSettingsBinding
+import uz.kmax.englishtest.domain.models.setting.LangChange
 import uz.kmax.englishtest.presentation.MainActivity
+import uz.kmax.englishtest.presentation.viewModel.LanguageViewModel
+import uz.kmax.englishtest.presentation.viewModel.SettingsViewModel
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -17,6 +21,7 @@ class SettingsFragment : BaseFragmentWC<FragmentSettingsBinding>(FragmentSetting
 
     @Inject
     lateinit var sharedPref: SharedPref
+    private val snowControlViewModel: SettingsViewModel by activityViewModels()
 
     override fun onViewCreated() {
         sharedPref = SharedPref(requireContext())
@@ -30,6 +35,20 @@ class SettingsFragment : BaseFragmentWC<FragmentSettingsBinding>(FragmentSetting
             "en"->{
                 binding.langEng.setBackgroundResource(R.drawable.style_background)
                 binding.langEnSelected.visibility = View.VISIBLE
+            }
+        }
+
+        binding.snowAnimationAble.isChecked = sharedPref.getAnimationStatus()
+
+        binding.snowAnimationAble.setOnCheckedChangeListener { btn , isChecked->
+            if (isChecked){
+                binding.snowAnimationAble.isChecked = true
+                sharedPref.setSnowAnimationStatus(true)
+                snowControlViewModel.isSnowing.value = true
+            }else{
+                binding.snowAnimationAble.isChecked = false
+                sharedPref.setSnowAnimationStatus(false)
+                snowControlViewModel.isSnowing.value = false
             }
         }
 

@@ -4,6 +4,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.CountDownTimer
 import android.widget.Toast
+import dagger.hilt.android.AndroidEntryPoint
 import uz.kmax.base.fragment.BaseFragmentWC
 import uz.kmax.englishtest.R
 import uz.kmax.englishtest.data.tools.firebase.FirebaseManager
@@ -16,7 +17,9 @@ import uz.kmax.tarixtest.domain.models.tool.CheckUpdateData
 import uz.kmax.englishtest.presentation.ui.dialog.DialogConnection
 import uz.kmax.englishtest.presentation.ui.dialog.DialogUpdate
 import uz.kmax.englishtest.presentation.ui.fragment.main.MenuFragment
+import javax.inject.Inject
 
+@AndroidEntryPoint
 class SplashFragment : BaseFragmentWC<FragmentSplashBinding>(FragmentSplashBinding::inflate) {
     private var connectionDialog = DialogConnection()
     private lateinit var shared: SharedPref
@@ -118,12 +121,14 @@ class SplashFragment : BaseFragmentWC<FragmentSplashBinding>(FragmentSplashBindi
 
     override fun onStart() {
         super.onStart()
-        networkMonitor = NetworkMonitor(requireActivity().application)
+        val activity = activity ?: return
+
+        networkMonitor = NetworkMonitor(activity.application)
         networkMonitor.observe(requireActivity()){
             if (!it){
                 connectionDialog.show(requireContext())
                 connectionDialog.setOnCloseListener {
-                    activity?.finish()
+                    activity.finish()
                 }
                 connectionDialog.setOnTryAgainListener {
                     if (ConnectionManager().check(requireContext())) {

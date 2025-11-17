@@ -6,6 +6,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
 import uz.kmax.base.fragment.BaseFragmentWC
+import uz.kmax.englishtest.R
 import uz.kmax.englishtest.data.adapter.TestListAdapter
 import uz.kmax.englishtest.data.tools.filter.Filter
 import uz.kmax.englishtest.data.tools.firebase.FirebaseManager
@@ -36,7 +37,6 @@ class TestListFragment : BaseFragmentWC<FragmentTestListBinding>(FragmentTestLis
 
     override fun onViewCreated() {
         firebaseManager = FirebaseManager()
-        language = shared.getLanguage().toString()
         testTypeFilter = shared.getTestType()
 
         /** Init Ads */
@@ -44,6 +44,7 @@ class TestListFragment : BaseFragmentWC<FragmentTestListBinding>(FragmentTestLis
         /** Init Ads */
 
         getTestListData()
+
         binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerView.adapter = adapter
 
@@ -77,7 +78,10 @@ class TestListFragment : BaseFragmentWC<FragmentTestListBinding>(FragmentTestLis
     }
 
     private fun ads(testLocation: String, testCount: Int, testType: Int) {
-        adsManager.showAds(requireActivity()){
+        val activity = activity ?: return
+
+        adsManager.showAds(activity){
+            if (!isAdded) return@showAds
             startTestFragment(testType,testLocation,testCount)
         }
 
@@ -86,6 +90,7 @@ class TestListFragment : BaseFragmentWC<FragmentTestListBinding>(FragmentTestLis
         }
 
         adsManager.setOnAdDismissListener {
+            if (!isAdded) return@setOnAdDismissListener
             startTestFragment(testType,testLocation,testCount)
         }
     }

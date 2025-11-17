@@ -2,11 +2,13 @@ package uz.kmax.englishtest.presentation
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.fragment.app.activityViewModels
 import com.google.firebase.FirebaseApp
 import dagger.hilt.android.AndroidEntryPoint
 import uz.kmax.base.fragmentcontroller.FragmentController
@@ -16,11 +18,13 @@ import uz.kmax.englishtest.databinding.ActivityMainBinding
 import uz.kmax.englishtest.presentation.ui.fragment.tool.LanguageFragment
 import uz.kmax.englishtest.presentation.ui.fragment.welcome.SplashFragment
 import uz.kmax.englishtest.presentation.ui.fragment.welcome.WelcomeFragment
+import uz.kmax.englishtest.presentation.viewModel.LanguageViewModel
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
     lateinit var binding: ActivityMainBinding
     lateinit var shared : SharedPref
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)

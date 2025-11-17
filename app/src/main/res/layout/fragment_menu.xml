@@ -28,6 +28,10 @@
         android:layout_height="match_parent"
         android:layout_marginTop="?attr/actionBarSize"
         android:layout_marginBottom="80dp"/>
+    <uz.kmax.englishtest.presentation.customview.SnowView
+        android:id="@+id/snowAnimation"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
 
     <androidx.appcompat.widget.LinearLayoutCompat
         android:layout_width="match_parent"
@@ -37,7 +41,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom"
-            app:itemTextColor="@color/black"
+            app:itemTextColor="@color/white"
             app:menu="@menu/menu_navigation_bottom" />
     </androidx.appcompat.widget.LinearLayoutCompat>
 
@@ -47,7 +51,7 @@
         android:id="@+id/navigationMenu"
         android:layout_gravity="start"
         app:headerLayout="@layout/nav_header"
-        app:itemTextColor="@color/black"
+        app:itemTextColor="@color/appTheme"
         app:itemIconTint="@color/appTheme"
         android:background="@color/white"
         app:itemVerticalPadding="2dp"

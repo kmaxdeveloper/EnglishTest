@@ -15,7 +15,7 @@ import com.yandex.mobile.ads.interstitial.InterstitialAdLoader
 class YandexAdsManager(private var context: Context) {
     private var interstitialAd: InterstitialAd? = null
     private var interstitialAdsLoader : InterstitialAdLoader? = null
-    private var adUnit = "R-M-15560731-1"
+    private var adUnit = "R-M-17761340-1"
     private var lastAdShowTime: Long = 0
     private val adShowInterval: Long = 20000
     private var onYandexAdLoadListener: ((Boolean) -> Unit)? = null

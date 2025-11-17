@@ -15,19 +15,9 @@ import java.util.Date
 class ContentAdapter : BaseRecycleViewDU<ItemContentMenuBinding, MenuContentData>(ItemContentMenuBinding::inflate) {
     override fun bind(binding: ItemContentMenuBinding, item: MenuContentData) {
         when (item.contentType) {
-            1-> {
-                val day : String = SimpleDateFormat("dd").format(Date())
-                val month : String = SimpleDateFormat("MM").format(Date())
-                val year : String= SimpleDateFormat("yyyy").format(Date())
-                binding.contentName.text = item.contentName
-                binding.contentTitle.text = "${day}.${month}.${year}"
-                binding.contentNewOld.visibility = View.INVISIBLE
-                setDataToView(binding,"DayHistory")
-                binding.test.setOnClickListener {
-                    sendMessage(item.contentType,item.contentLocation)
-                }
-            }
+            0->{
 
+            }
             else -> {
                 binding.contentName.text = item.contentName
                 binding.contentTitle.text = "Content"
@@ -45,7 +35,7 @@ class ContentAdapter : BaseRecycleViewDU<ItemContentMenuBinding, MenuContentData
     }
 
     private fun setDataToView(binding: ItemContentMenuBinding, path : String){
-        val storage = Firebase.storage.getReference("TarixTest/Content")
+        val storage = Firebase.storage.getReference("EnglishTest/Content")
         val imageRef: StorageReference =
             storage.child(path).child("image.png")
 

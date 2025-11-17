@@ -30,7 +30,7 @@ class BookListAdapter :
     }
 
     private fun setDataToView(binding: ItemBookBinding, path: String) {
-        val storage = Firebase.storage.getReference("TarixTest/Content/SchoolBook/BookCover/")
+        val storage = Firebase.storage.getReference("EnglishTest/Content/SchoolBook/BookCover/")
         val imageRef: StorageReference =
             storage.child("$path.png")
 

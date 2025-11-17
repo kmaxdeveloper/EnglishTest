@@ -46,7 +46,6 @@ class TestFragment(private var testLocation: String, private var testCount: Int)
 
     override fun onViewCreated() {
         firebaseManager = FirebaseManager()
-        language = sharedPref.getLanguage().toString()
         /** Reklama yuklash init qilish*/
         adsManager.init()
         adsManager.loadBanners(binding.bannerAds)
