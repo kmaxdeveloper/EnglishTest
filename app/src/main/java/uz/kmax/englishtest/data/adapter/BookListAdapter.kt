@@ -13,7 +13,7 @@ import uz.kmax.tarixtest.domain.models.main.BaseBookData
 class BookListAdapter :
     BaseRecycleViewDU<ItemBookBinding, BaseBookData>(ItemBookBinding::inflate) {
 
-    override fun bind(binding: ItemBookBinding, item: BaseBookData) {
+    override fun bind(binding: ItemBookBinding, item: BaseBookData,position: Int) {
         binding.bookName.text = item.bookName
         binding.bookTitle.text = item.bookTitle
         binding.bookSize.text = "Book Size : ${item.bookSize}"

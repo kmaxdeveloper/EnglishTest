@@ -1,7 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
-    id("kotlin-kapt")
+    //id("kotlin-kapt")
+    id ("com.google.devtools.ksp")
     id("dagger.hilt.android.plugin")
     alias(libs.plugins.google.gms.google.services)
 }
@@ -16,11 +17,12 @@ android {
         applicationId = "uz.kmax.englishtest"
         minSdk = 24
         targetSdk = 36
-        versionCode = 4
-        versionName = "1.1.5"
+        versionCode = 7
+        versionName = "1.4.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+
 
     buildTypes {
         release {
@@ -56,24 +58,31 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 
-    implementation("com.google.firebase:firebase-database-ktx:21.0.0")
-    implementation("com.google.firebase:firebase-storage-ktx:21.0.1")
-    implementation("com.github.kmaxdeveloper:baselibrary:1.6.0")
-    implementation("com.google.android.gms:play-services-ads:23.6.0")
-    implementation("com.google.android.play:review-ktx:2.0.2")
-    implementation("nl.dionsegijn:konfetti-xml:2.0.3")
-    implementation("nl.dionsegijn:konfetti:1.3.2")
-    implementation ("com.airbnb.android:lottie:3.4.0")
-    implementation("com.google.android.play:app-update:2.1.0")
-    implementation("com.google.android.play:app-update-ktx:2.1.0")
-    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7")
+    implementation(libs.firebase.database.ktx)
+    implementation(libs.firebase.storage.ktx)
+    implementation(libs.baselibrary)
+    implementation(libs.play.services.ads)
+    implementation(libs.review.ktx)
+    implementation(libs.konfetti.xml)
+    implementation(libs.konfetti)
+    implementation (libs.lottie)
+    implementation(libs.app.update)
+    implementation(libs.app.update.ktx)
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0")
     implementation("androidx.fragment:fragment-ktx:1.8.2")
     // coroutine
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.1")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
-    implementation("io.github.afreakyelf:Pdf-Viewer:2.1.1")
+    implementation(libs.kotlinx.coroutines.core)
+    implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.pdf.viewer)
     // dagger
-    implementation("com.google.dagger:hilt-android:2.50")
-    kapt("com.google.dagger:hilt-compiler:2.50")
-    implementation("com.yandex.android:mobileads:7.12.3") // X.x.x o'rniga eng yangi versiyani qo'ying
+    implementation("com.google.dagger:hilt-android:2.59.2")
+    ksp(libs.hilt.compiler)
+    implementation(libs.mobileads) // X.x.x o'rniga eng yangi versiyani qo'ying
+    implementation(libs.facebook) // Meta Ads SDK
+    implementation(libs.unity.ads) // Unity Ads
+    implementation(libs.unity)
+    //// kotlin version is 2.0.21
+
+    // Facebook shimmer effect
+    implementation(libs.shimmer)
 }

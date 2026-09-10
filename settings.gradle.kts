@@ -17,7 +17,8 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
         maven ("https://jitpack.io" )
-        maven ( "https://artifactory.yandex.net/artifactory/maven" )
+        //maven ( "https://artifactory.yandex.net/artifactory/maven" )
+        //maven { url = uri("https://artifactory.yandex.net/artifactory/maven") }
     }
 }
 

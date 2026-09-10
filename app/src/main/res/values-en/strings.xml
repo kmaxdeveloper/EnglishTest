@@ -20,9 +20,9 @@
     <string name="CorrectAnswer">Correct answers : </string>
     <string name="WrongAnswer">Wrong answers : </string>
     <string name="welcome_1">Welcome !</string>
-    <string name="welcome_2">History tests</string>
-    <string name="welcome_3">Day History</string>
-    <string name="welcome_4">History test collection</string>
+    <string name="welcome_2">English tests</string>
+    <string name="welcome_3">Learn English</string>
+    <string name="welcome_4">English test collection</string>
     <string name="welcome_5">Test your knowledge !</string>
     <string name="message">Message</string>
     <string name="update">Update</string>

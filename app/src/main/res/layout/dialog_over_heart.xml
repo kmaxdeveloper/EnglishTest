@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="@color/white">
+    android:background="#80000000">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="370dp"
@@ -33,9 +33,9 @@
             app:layout_constraintEnd_toEndOf="parent"
             android:text="@string/attempsIsOver"
             android:textSize="30sp"
-            android:textColor="@color/black"
+            android:textColor="?attr/colorOnSurface"
             android:textStyle="bold"
-            app:fontFamily="@font/pre_hear_regular"/>
+            app:fontFamily="@font/roboto"/>
         <androidx.appcompat.widget.LinearLayoutCompat
             android:id="@+id/correctAnswerLayout"
             android:layout_width="match_parent"
@@ -63,12 +63,12 @@
                 app:layout_constraintTop_toBottomOf="@id/completed"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                android:textColor="@color/black"
+                android:textColor="?attr/colorOnSurface"
                 android:textStyle="bold"
                 android:textSize="20sp"
                 android:maxWidth="330dp"
                 android:gravity="center"
-                app:fontFamily="@font/pre_hear_regular"/>
+                app:fontFamily="@font/roboto"/>
         </androidx.appcompat.widget.LinearLayoutCompat>
         <androidx.appcompat.widget.LinearLayoutCompat
             android:layout_width="match_parent"
@@ -85,7 +85,7 @@
                 android:layout_height="60dp"
                 android:background="@drawable/style_btn"
                 android:layout_marginEnd="5dp"
-                android:textColor="@color/black"
+                android:textColor="?attr/colorOnSurface"
                 android:textStyle="bold"
                 android:drawableStart="@drawable/image_exit"
                 android:padding="12dp"
@@ -96,11 +96,11 @@
                 android:layout_height="60dp"
                 android:background="@drawable/style_btn"
                 android:layout_marginStart="5dp"
-                android:fontFamily="@font/madimi"
+                android:fontFamily="@font/roboto"
                 android:textSize="14sp"
                 android:padding="10dp"
                 android:gravity="center"
-                android:textColor="@color/black"
+                android:textColor="?attr/colorOnSurface"
                 android:drawableStart="@drawable/image_watch_ads"
                 android:text="@string/watchAd"/>
         </androidx.appcompat.widget.LinearLayoutCompat>

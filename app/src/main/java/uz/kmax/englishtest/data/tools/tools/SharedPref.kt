@@ -4,16 +4,27 @@ import android.content.Context
 import android.content.Context.MODE_PRIVATE
 import android.content.SharedPreferences
 import android.os.Build
+import java.io.File
 import java.util.*
 
 class SharedPref(var context: Context) {
 
-    private var preferences: SharedPreferences
+    private var preferences: SharedPreferences = context.getSharedPreferences("English_TEST", MODE_PRIVATE)
 
-    private lateinit var editor: SharedPreferences.Editor
+    private var editor: SharedPreferences.Editor = preferences.edit()
 
-    init {
-        preferences = context.getSharedPreferences("English_TEST", MODE_PRIVATE)
+    fun resetOnboardingForNewInstall() {
+        val installMarker = File(context.noBackupFilesDir, "english_test_install_marker")
+        if (installMarker.exists()) return
+
+        installMarker.parentFile?.mkdirs()
+        installMarker.createNewFile()
+        
+        editor.putBoolean("LANG_APP", true)
+            .putBoolean("WELCOME_APP", true)
+            .putBoolean("CHOOSE_TEST_TYPE", false)
+            .putInt("TEST_TYPE", 3)
+            .apply()
     }
 
     fun getLanguage() = preferences.getString("LANG", "uz")
@@ -85,7 +96,7 @@ class SharedPref(var context: Context) {
         editor.apply()
     }
 
-    fun getTestType() = preferences.getInt("TEST_TYPE",1)
+    fun getTestType() = preferences.getInt("TEST_TYPE",3)
 
     fun setChooseTestType(chooseStatus : Boolean){
         editor = preferences.edit()
@@ -110,4 +121,28 @@ class SharedPref(var context: Context) {
     }
 
     fun getLastVariant() = preferences.getInt("LAST_VARIANT",0)
+
+    fun setThemeMode(mode: Int) {
+        editor = preferences.edit()
+        editor.putInt("THEME_MODE", mode)
+        editor.apply()
+    }
+
+    fun getThemeMode() = preferences.getInt("THEME_MODE", -1)
+
+    fun saveInt(key: String, value: Int) {
+        editor.putInt(key, value).apply()
+    }
+
+    fun getInt(key: String, default: Int = 0): Int {
+        return preferences.getInt(key, default)
+    }
+
+    fun saveString(key: String, value: String) {
+        editor.putString(key, value).apply()
+    }
+
+    fun getString(key: String, default: String = ""): String {
+        return preferences.getString(key, default) ?: default
+    }
 }

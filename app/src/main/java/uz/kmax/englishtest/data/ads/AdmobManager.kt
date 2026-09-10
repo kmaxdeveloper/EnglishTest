@@ -2,17 +2,23 @@ package uz.kmax.englishtest.data.ads
 
 import android.app.Activity
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.AdListener
+import com.google.android.gms.ads.AdLoader
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.FullScreenContentCallback
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.MobileAds
 import com.google.android.gms.ads.OnUserEarnedRewardListener
+import com.google.android.gms.ads.VideoOptions
 import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
+import com.google.android.gms.ads.nativead.NativeAd
+import com.google.android.gms.ads.nativead.NativeAdOptions
 import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 
@@ -26,6 +32,7 @@ class AdmobManager(private var context: Context) {
     private val adShowInterval: Long = 30000
     private val AD_UNIT_ID = "ca-app-pub-4664801446868642/1733125359"
     private val AD_UNIT_ID_REWARDED = "ca-app-pub-4664801446868642/4461685883"
+    private val AD_UNIT_ID_NATIVE = "ca-app-pub-4664801446868642/3345589923"
 
     private var onAdDismissListener: (() -> Unit)? = null
     private var onAdClickListener: (() -> Unit)? = null
@@ -72,6 +79,10 @@ class AdmobManager(private var context: Context) {
                 override fun onAdFailedToLoad(adError: LoadAdError) {
                     isRewardedAdLoading = false
                     rewardedAd = null
+                    // Retry after 5s
+                    Handler(Looper.getMainLooper()).postDelayed({
+                        loadRewardedAds()
+                    }, 5000)
                 }
             },
         )
@@ -113,6 +124,7 @@ class AdmobManager(private var context: Context) {
             override fun onAdFailedToShowFullScreenContent(adError: AdError) {
                 interstitialAd = null
                 loadInterstitialAd()
+                onAdDismissListener?.invoke()
             }
 
             override fun onAdShowedFullScreenContent() {
@@ -127,26 +139,27 @@ class AdmobManager(private var context: Context) {
             object : FullScreenContentCallback() {
                 override fun onAdDismissedFullScreenContent() {
                     rewardedAd = null
+                    loadRewardedAds()
                     onRewardedListener?.invoke(1)
                 }
 
                 override fun onAdFailedToShowFullScreenContent(adError: AdError) {
                     rewardedAd = null
+                    loadRewardedAds()
                     onRewardedListener?.invoke(0)
                 }
 
                 override fun onAdShowedFullScreenContent() {
                     rewardedAd = null
+                    loadRewardedAds()
                     onRewardedListener?.invoke(2)
                 }
 
                 override fun onAdImpression() {
-                    rewardedAd = null
                     onRewardedListener?.invoke(3)
                 }
 
                 override fun onAdClicked() {
-                    // Called when an ad is clicked.
                     onRewardedListener?.invoke(4)
                 }
             }
@@ -155,6 +168,7 @@ class AdmobManager(private var context: Context) {
     fun showInterstitialAd(activity: Activity,onResultShowAds: ((boolean:Boolean) -> Unit)? = null) {
         if (interstitialAd != null) {
             interstitialAd?.show(activity)
+            onResultShowAds?.invoke(true)
         } else {
             onResultShowAds?.invoke(false)
         }
@@ -167,12 +181,8 @@ class AdmobManager(private var context: Context) {
                 onResultShowAds?.invoke(true)
             }
             override fun onAdClosed() {}
-            override fun onAdFailedToLoad(adError: LoadAdError) {
-                Log.d("Ads", "Banner is not loaded ! : Error $adError")
-            }
-            override fun onAdLoaded() {
-                Log.d("Ads","Banner is loaded !")
-            }
+            override fun onAdFailedToLoad(adError: LoadAdError) {}
+            override fun onAdLoaded() {}
             override fun onAdOpened() {}
         }
     }
@@ -184,7 +194,6 @@ class AdmobManager(private var context: Context) {
                 OnUserEarnedRewardListener { rewardItem ->
                     val rewardAmount: Int = rewardItem.amount
                     onResultShowAds?.invoke(rewardAmount,true)
-                    val rewardType = rewardItem.type
                 }
             )
         }else{
@@ -199,5 +208,23 @@ class AdmobManager(private var context: Context) {
 
     fun admobRewardedAdsIsReady() : Boolean {
         return rewardedAd != null
+    }
+
+    fun loadNativeAd(onLoaded: (NativeAd?) -> Unit) {
+        val adLoader = AdLoader.Builder(context, AD_UNIT_ID_NATIVE)
+            .forNativeAd { nativeAd ->
+                onLoaded(nativeAd)
+            }
+            .withAdListener(object : AdListener() {
+                override fun onAdFailedToLoad(adError: LoadAdError) {
+                    onLoaded(null)
+                }
+            })
+            .withNativeAdOptions(NativeAdOptions.Builder()
+                .setVideoOptions(VideoOptions.Builder().setStartMuted(true).build())
+                .build())
+            .build()
+
+        adLoader.loadAd(AdRequest.Builder().build())
     }
 }

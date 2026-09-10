@@ -10,6 +10,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import uz.kmax.englishtest.data.ads.AdmobManager
 import uz.kmax.englishtest.data.ads.AdsManager
+import uz.kmax.englishtest.data.ads.AppOpenAdManager
 import uz.kmax.englishtest.data.ads.YandexAdsManager
 import uz.kmax.englishtest.data.tools.tools.SharedPref
 import javax.inject.Singleton
@@ -43,5 +44,14 @@ object AppModule{
         yandexAdsManager: YandexAdsManager
     ) : AdsManager{
         return AdsManager(admobManager,yandexAdsManager)
+    }
+
+    @Provides
+    @Singleton
+    fun provideAppOpenAdManager(
+        adsManager: AdsManager,
+        sharedPref: SharedPref
+    ) : AppOpenAdManager {
+        return AppOpenAdManager(adsManager, sharedPref)
     }
 }

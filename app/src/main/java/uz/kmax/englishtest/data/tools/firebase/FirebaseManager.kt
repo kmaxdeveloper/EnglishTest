@@ -40,6 +40,24 @@ class FirebaseManager() {
         })
     }
 
+    fun <T> observeListSingle(path: String, clazz: Class<T>, onDataChange: (ArrayList<T>?) -> Unit) {
+        database.child(path).addListenerForSingleValueEvent(object : ValueEventListener {
+            override fun onDataChange(snapshot: DataSnapshot) {
+                val list = ArrayList<T>()
+                for (child in snapshot.children) {
+                    val item = child.getValue(clazz)
+                    if (item != null) {
+                        list.add(item)
+                    }
+                }
+                onDataChange(list)
+            }
+
+            override fun onCancelled(error: DatabaseError) {
+                onDataChange(null)
+            }
+        })
+    }
     fun observeListVisibly(path: String, onDataChange: (Boolean) -> Unit) {
         database.child(path).addValueEventListener(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {

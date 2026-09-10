@@ -12,7 +12,7 @@ class WelcomeAdapter(val ctx: Context) : RecyclerView.Adapter<WelcomeAdapter.Vie
     private val images = intArrayOf(
         R.raw.hello_animation1,
         R.raw.world_map1,
-        R.raw.search_in_book2,
+        R.raw.lottie_animation_learning,
         R.raw.test_collection3,
         R.raw.checking_iq5
     )

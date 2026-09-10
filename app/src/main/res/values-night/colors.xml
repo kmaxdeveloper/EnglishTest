@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="themed_surface">@color/eng_surface_dark</color>
+    <color name="themed_outline">@color/eng_outline_dark</color>
+    <color name="themed_surface_variant">@color/eng_surface_variant_dark</color>
+</resources>

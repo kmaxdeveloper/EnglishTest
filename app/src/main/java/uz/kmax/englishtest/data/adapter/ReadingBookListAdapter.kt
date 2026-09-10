@@ -21,7 +21,8 @@ class ReadingBookListAdapter : BaseRecycleViewDU<ItemReadingBookBinding, BaseBoo
 
     override fun bind(
         binding: ItemReadingBookBinding,
-        item: BaseBookData
+        item: BaseBookData,
+        positon : Int
     ) {
         binding.bookName.text = item.bookName
         binding.bookTitle.text = item.bookTitle

@@ -10,7 +10,7 @@
     <color name="white_yellow">#E6C107</color>
     <color name="white_blue">#00FFFF</color>
     <color name="whiteBlue">#02E6FB</color>
-    <color name="appTheme">@color/color_brand</color>
+    <color name="appTheme">@color/eng_toolbar_light</color>
     <color name="color_winter">#00EAFF</color>
     <color name="color_winter_2">#00FFCC</color>
     <color name="color_autumn">#FFC000</color>
@@ -24,4 +24,35 @@
     <color name="green_500">#4CAF50</color>
     <color name="gray_400">#BDBDBD</color>
     <color name="gray_200">#EEEEEE</color>
+
+    <!-- ============================================ -->
+    <!-- English Light Theme — "Classic Academy" -->
+    <!-- ============================================ -->
+    <color name="eng_background_light">#F0F7FF</color>
+    <color name="eng_surface_light">#FFFFFF</color>
+    <color name="eng_primary_light">#003399</color>
+    <color name="eng_toolbar_light">#002277</color>
+    <color name="eng_on_surface_light">#0D1B2A</color>
+    <color name="eng_outline_light">#90A4AE</color>
+    <color name="eng_surface_variant_light">#E3EAF8</color>
+    <color name="eng_on_primary_light">#FFFFFF</color>
+    <color name="eng_on_primary_container_light">#001A66</color>
+
+    <!-- ============================================ -->
+    <!-- English Dark Theme — "Night Study" -->
+    <!-- ============================================ -->
+    <color name="eng_background_dark">#080C18</color>
+    <color name="eng_surface_dark">#101828</color>
+    <color name="eng_primary_dark">#6699FF</color>
+    <color name="eng_toolbar_dark">#0A1535</color>
+    <color name="eng_on_surface_dark">#E8EFFE</color>
+    <color name="eng_outline_dark">#334D7F</color>
+    <color name="eng_surface_variant_dark">#1A2540</color>
+    <color name="eng_on_primary_dark">#E8EFFE</color>
+    <color name="eng_on_primary_container_dark">#AACCFF</color>
+
+    <!-- Theme dependent colors for drawables -->
+    <color name="themed_surface">@color/eng_surface_light</color>
+    <color name="themed_outline">@color/eng_outline_light</color>
+    <color name="themed_surface_variant">@color/eng_surface_variant_light</color>
 </resources>

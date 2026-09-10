@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Ingiliz tili Test</string>
+    <string name="app_name">Ingliz tili Test</string>
     <string name="company_name">Kmax Programmers</string>
     <string name="company_name_with_symbol">Kmax Programmers ®</string>
 
@@ -20,9 +20,9 @@
     <string name="CorrectAnswer">To\'g\'ri javob : </string>
     <string name="WrongAnswer">Noto\'g\'ri javob : </string>
     <string name="welcome_1">Hush Kelibsiz !</string>
-    <string name="welcome_2">Tarixdan Testlar</string>
-    <string name="welcome_3">Kun Tarixi</string>
-    <string name="welcome_4">Tarixga oid testlar to\'plami</string>
+    <string name="welcome_2">Ingliz tilidan Testlar</string>
+    <string name="welcome_3">Ingliz tilini o\'rganing</string>
+    <string name="welcome_4">Ingliz tiliga oid testlar to\'plami</string>
     <string name="welcome_5">O\'z bilimingizni sinab ko\'ring</string>
     <string name="message">Message</string>
     <string name="update">Update</string>
